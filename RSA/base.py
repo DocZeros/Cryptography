@@ -1,4 +1,5 @@
 import random
+import hashlib
 
 def extGCD(a, b):
     if b == 0:
@@ -56,20 +57,20 @@ def primeCheck(n, effVal):
         i += 1
     return True
 
-def primeGen():
+def primeGen(k):
     while True:
         bits = ['1']
-        for i in range(22):
+        for i in range(k):
             bits.append(str(random.randint(0, 1)))
         bits.append('1')
         num = int(''.join(bits), 2)
         if primeCheck(num, 20) == True:
             return num
 
-p = primeGen()
-q = primeGen()
-print(f'p = {p}')
-print(f'q = {q}')
+p = primeGen(22)
+q = primeGen(22)
+# print(f'p = {p}')
+# print(f'q = {q}')
 n = p * q
 phi = (p-1) * (q-1)
 
@@ -84,9 +85,16 @@ d = invMod(e, phi)
 #public key = (n, e)
 #private key = (n, d)
 
-#this is just to illustrate with a random plaintext
-m = random.randint(0, 1230)
-c = powMod(m, e, n)
-print(f'{m} -> {c}', end = '')
-m1 = powMod(c, d, n)
-print(f' -> {m1}')
+# m = random.randint(0, 1230)
+# c = powMod(m, e, n)
+# print(f'{m} -> {c}', end = '')
+# m1 = powMod(c, d, n)
+# print(f' -> {m1}')
+
+def f(m, e):
+    p = primeGen(128)
+    q = primeGen(128)
+    n = p * q
+
+    d = invMod(e, ((p-1)*(q-1)))
+    return d, n
