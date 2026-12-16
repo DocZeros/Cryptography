@@ -1,5 +1,5 @@
 # Unbalanced Oil and Vinegar (UOV)
-A C implementation of the **Unbalanced Oil and Vinegar (UOV)** multivariate public-key signature scheme.
+A C (and Rust) implementation of the **Unbalanced Oil and Vinegar (UOV)** multivariate public-key signature scheme.
 
 ## NOTE
 I am working on this project to understand Post-Quantum schemes in cryptography, and to gain knowledge on the deeper mathematics that goes into cryptography.   
@@ -17,11 +17,3 @@ This project was mainly built to understand and implement the main features of U
 1. **Key Generation:** Generate the private quadratic map and derive the corresponding public key.
 2. **Signing:** Choose vinegar variables, solve for oil variables, and generate the signature.
 3. **Verification:** Evaluate the public polynomials to verify the signature.
-
-## Building
-Requires GCC or another C compiler.
-
-```bash
-gcc -o uov <source_files>.c
-./uov
-```
