@@ -1,4 +1,5 @@
 # Unbalanced Oil and Vinegar (UOV)
+[![UOV C CI](https://github.com/DocZeros/Cryptography/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DocZeros/Cryptography/actions/workflows/ci.yml)    
 A C implementation of the **Unbalanced Oil and Vinegar (UOV)** multivariate public-key signature scheme.
 
 ## NOTE
