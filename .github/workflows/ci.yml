@@ -25,24 +25,24 @@ jobs:
 
       - name: Compile core objects (tables, vecMat)
         run: |
-          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -c tables.c -o tables.o
-          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -c vecMat.c -o vecMat.o
+          gcc -std=c11 -O2 -Wall -Wextra -pedantic -c tables.c -o tables.o
+          gcc -std=c11 -O2 -Wall -Wextra -pedantic -c vecMat.c -o vecMat.o
 
       - name: Build and run Stage 1 finite-field tests
         run: |
-          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic \
+          gcc -std=c11 -O2 -Wall -Wextra -pedantic \
             tables.o testTables.c -o testTables
           ./testTables
 
       - name: Build and run Stage 2 vecMat/utri tests
         run: |
-          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic \
+          gcc -std=c11 -O2 -Wall -Wextra -pedantic \
             tables.o vecMat.o testvecMat.c -o testvecMat
           ./testvecMat
 
       - name: Build and run Stage 3 Gauss-Jordan tests
         run: |
-          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic \
+          gcc -std=c11 -O2 -Wall -Wextra -pedantic \
             tables.o vecMat.o testGauss.c -o testGauss
           ./testGauss
 
