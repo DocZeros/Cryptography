@@ -1,4 +1,7 @@
 #include <stdint.h>
+#include <stdio.h>
+#include "tables.h"
+
 
 static int test_field(uint8_t m, uint32_t poly, const char *name) {
     galField g;
