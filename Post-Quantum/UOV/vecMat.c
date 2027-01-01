@@ -121,3 +121,60 @@ uint8_t utriEval (galField *g, galFieldUtri *q, galFieldVec *x){
     return acc;
 }
 
+// now the solving engine
+// this is polynomial time, i can optimise here 
+int gaussSolve (galField *g, galFieldMat *augMat, galFieldVec *x){
+    size_t m =augMat->row;
+    for (size_t col = 0; col < m; col++){
+        size_t piv = col;
+        // we need to look for a row with a non zero entry in the pivot column for now
+        while (piv < m && augMat->elem[(piv * augMat->jump) + col] == 0u){
+            piv++;
+        }
+        if (piv == m){
+            return 1;
+            //since it is a singular system, we need new vinegar
+        }
+
+        if (piv != col){
+            uint8_t *rCol = augMat->elem + (col * augMat->jump);
+            uint8_t *rPiv = augMat->elem + (piv * augMat->jump);
+
+            //if yes then swap the row into column
+            for (size_t j = col; j <= m; j++){
+                uint8_t tmp = rCol[j];
+                rCol[j] = rPiv[j];
+                rPiv[j] = tmp;
+            }
+        }
+
+        //norm the rows so the pivoted entry becomes 1 now
+        uint8_t *pivRow = augMat->elem + (col * augMat->jump);
+        uint8_t invPiv = g->inv[pivRow[col]];
+        for (size_t j = col; j <= m; j++){
+            pivRow[j] = gfTabMul(g, pivRow[j], invPiv);
+        }
+
+        //eliminate in other rows 
+        // GAUSS JORDAN!!!
+        for (size_t r = 0; r < m; r++){
+            if (r == col){
+                continue;
+            }
+            uint8_t *rowp = augMat->elem + (r*augMat->jump);
+            uint8_t fac = rowp[col];
+            if (fac == 0u){
+                continue;
+            }
+            for (size_t j = col; j <= m; j++){
+                uint8_t p = gfTabMul(g, fac, pivRow[j]);
+                rowp[j] = gfAdd(rowp[j], p);
+            }
+        }
+    }
+
+    for (size_t i = 0; i < m; i++){
+        x->elem[i] = augMat->elem[(i* augMat->jump) + m];
+    }
+    return 0;
+}
