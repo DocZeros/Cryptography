@@ -21,7 +21,7 @@ This project was mainly built to understand and implement the main features of U
 ## Testing the files at different stages
 tables.c - compile, then run the `.exe` file
 ```bash
-gcc -O2 -Wall -Wextra test_gf.c -o test_gf && ./test_gf
+gcc -O2 -Wall -Wextra testTables.c -o testTables && ./testTables
 ```
 vecMat.c - generate `.o` files for both tables.c and vecMat.c, then compile the testvecMat.c into `.exe`, then run the executable
 ```bash
