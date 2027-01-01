@@ -21,7 +21,8 @@ This project was mainly built to understand and implement the main features of U
 ## Testing the files at different stages
 tables.c - compile, then run the `.exe` file
 ```bash
-gcc -O2 -Wall -Wextra testTables.c -o testTables && ./testTables
+gcc -O2 -Wall -Wextra testTables.c -o testTables.exe
+.\testTables.exe
 ```
 vecMat.c - generate `.o` files for both tables.c and vecMat.c, then compile the testvecMat.c into `.exe`, then run the executable
 ```bash
@@ -29,4 +30,11 @@ gcc -O2 -Wall -Wextra -c tables.c -o tables.o
 gcc -O2 -Wall -Wextra -c vecMat.c -o vecMat.o
 gcc -O2 -Wall -Wextra tables.o vecMat.o testvecMat.c -o testvecMat.exe
 .\testvecMat.exe
+```
+for the gauss-jordan solver - generate the `.o` files for tables.c and vecMat.c, then compile testGauss.c into `.exe`, then run
+```bash
+gcc -O2 -Wall -Wextra -c tables.c -o tables.o
+gcc -O2 -Wall -Wextra -c vecMat.c -o vecMat.o
+gcc -O2 -Wall -Wextra tables.o vecMat.o testGauss.c -o testGauss.exe
+.\testGauss.exe
 ```
