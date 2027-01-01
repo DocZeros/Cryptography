@@ -32,5 +32,6 @@ size_t utriOff (size_t n, size_t i, size_t j);
 uint8_t utriGet (galFieldUtri *a, size_t i, size_t j);
 void utriSet (galFieldUtri *a, size_t i, size_t j, uint8_t val);
 uint8_t utriEval (galField *g, galFieldUtri *q, galFieldVec *x);
+int gaussSolve (galField *g, galFieldMat *augMat, galFieldVec *x);
 
 #endif
