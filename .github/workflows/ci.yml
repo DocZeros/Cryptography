@@ -1,0 +1,61 @@
+name: UOV C CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: Post-Quantum/UOV
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check toolchain
+        run: gcc --version
+
+      - name: Compile core objects (tables, vecMat)
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -c tables.c -o tables.o
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -c vecMat.c -o vecMat.o
+
+      - name: Build and run Stage 1 finite-field tests
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic \
+            tables.o testTables.c -o testTables
+          ./testTables
+
+      - name: Build and run Stage 2 vecMat/utri tests
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic \
+            tables.o vecMat.o testvecMat.c -o testvecMat
+          ./testvecMat
+
+      - name: Build and run Stage 3 Gauss-Jordan tests
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic \
+            tables.o vecMat.o testGauss.c -o testGauss
+          ./testGauss
+
+      - name: Run sanitizers (ASan + UBSan)
+        run: |
+          gcc -std=c11 -O1 -g -Wall -Wextra -fsanitize=address,undefined \
+            tables.c testTables.c -o testTables_san
+          ./testTables_san
+
+          gcc -std=c11 -O1 -g -Wall -Wextra -fsanitize=address,undefined \
+            tables.c vecMat.c testvecMat.c -o testvecMat_san
+          ./testvecMat_san
+
+          gcc -std=c11 -O1 -g -Wall -Wextra -fsanitize=address,undefined \
+            tables.c vecMat.c testGauss.c -o testGauss_san
+          ./testGauss_san
